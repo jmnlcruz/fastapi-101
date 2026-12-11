@@ -32,3 +32,5 @@ httpx
 # PostgreSQL driver (required for asyncpg)
 psycopg2
 databases[asyncpg]
+# Sentry SDK for error tracking
+sentry-sdk[fastapi]
