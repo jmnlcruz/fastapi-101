@@ -50,14 +50,15 @@ user_table = sqlalchemy.Table(
     sqlalchemy.Column("confirmed", sqlalchemy.Boolean, default=False),
 )
 
+connect_args = {"check_same_thread": False} if config.DATABASE_URL.startswith("sqlite") else {}
 engine = sqlalchemy.create_engine(
     config.DATABASE_URL,
-    connect_args={"check_same_thread": False},
+    connect_args=connect_args,
 )
 
 metadata.create_all(engine)
 
+db_args = {"min_size": 1, "max_size": 3} if config.DATABASE_URL.startswith("postgres") else {}
 database = databases.Database(
-    config.DATABASE_URL,
-    force_rollback=config.DB_FORCE_ROLL_BACK,
+    config.DATABASE_URL, force_rollback=config.DB_FORCE_ROLL_BACK, **db_args
 )

@@ -29,3 +29,6 @@ aiofiles
 b2sdk
 # HTTP client (image generation background task)
 httpx
+# PostgreSQL driver (required for asyncpg)
+psycopg2
+databases[asyncpg]
