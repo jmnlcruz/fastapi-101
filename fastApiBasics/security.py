@@ -42,10 +42,10 @@ def confirmation_token_expire_minutes() -> int:
 
 
 def create_access_token(email: str) -> str:
-    from datetime import datetime, timedelta, timezone
+    from datetime import UTC, datetime, timedelta
 
     logger.debug("Creating access token", extra={"email": email})
-    expire = datetime.now(timezone.utc) + timedelta(minutes=access_token_expire_minutes())
+    expire = datetime.now(UTC) + timedelta(minutes=access_token_expire_minutes())
     jwt_data = {"sub": email, "exp": expire, "type": "access"}
     encoded_jwt = jwt.encode(jwt_data, key=config.JWT_SECRET_KEY, algorithm=ALGORITHM)
 
@@ -53,10 +53,10 @@ def create_access_token(email: str) -> str:
 
 
 def create_confirmation_token(email: str) -> str:
-    from datetime import datetime, timedelta, timezone
+    from datetime import UTC, datetime, timedelta
 
     logger.debug("Creating confirmation token", extra={"email": email})
-    expire = datetime.now(timezone.utc) + timedelta(minutes=confirmation_token_expire_minutes())
+    expire = datetime.now(UTC) + timedelta(minutes=confirmation_token_expire_minutes())
     jwt_data = {"sub": email, "exp": expire, "type": "confirmation"}
     encoded_jwt = jwt.encode(jwt_data, key=config.JWT_SECRET_KEY, algorithm=ALGORITHM)
 

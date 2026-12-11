@@ -28,7 +28,8 @@ def aiofiles_mock_open(mocker, fs):
     @contextlib.asynccontextmanager
     async def async_file_open(fname: str, mode: str = "r"):
         out_fs_mock = mocker.AsyncMock(name=f"async_file_open:{fname!r}/{mode!r}")
-        with open(fname, mode) as fin:
+        # Sync open on pyfakefs's in-memory filesystem, backing the aiofiles mock.
+        with open(fname, mode) as fin:  # noqa: ASYNC230
             out_fs_mock.read.side_effect = fin.read
             out_fs_mock.write.side_effect = fin.write
             yield out_fs_mock
@@ -41,7 +42,7 @@ async def call_upload_endpoint(async_client: AsyncClient, token: str, sample_ima
     return await async_client.post(
         "/api/v1/upload",
         headers={"Authorization": f"Bearer {token}"},
-        files={"file": open(sample_image, "rb")},
+        files={"file": (sample_image.name, sample_image.read_bytes())},
     )
 
 

@@ -57,7 +57,7 @@ async def create_post(
     current_user: Annotated[User, Depends(get_current_user)],
     background_tasks: BackgroundTasks,
     request: Request,
-    prompt: str = None,
+    prompt: str | None = None,
 ):
     logger.info(f"Creating post with data: {post.model_dump()}")
     # Previous to dependency injection, we had to manually fetch the current user using the token.
