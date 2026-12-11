@@ -1,0 +1,31 @@
+fastapi
+uvicorn[standard]
+pydantic
+pandas
+# File uploads
+python-multipart
+# Asynch databases
+sqlalchemy[asyncio]
+databases[aiosqlite]
+# Database drivers PostgreSQL
+##databases[asyncpg]
+## Read environment variables from a .env file
+python-dotenv
+pydantic-settings
+# Rich Logging
+rich
+#Handle correlation ids
+asgi-correlation-id
+# JSON Logging
+python-json-logger
+#LogTail Loggers
+logtail-python
+# AWT Management
+python-jose
+passlib[bcrypt]
+bcrypt<4.1
+#Async File System
+aiofiles
+b2sdk
+# HTTP client (image generation background task)
+httpx

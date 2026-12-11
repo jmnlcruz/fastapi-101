@@ -1,0 +1,14 @@
+[project]
+name = "fastapi-101"
+version = "0.1.0"
+description = "Starter FastAPI Python project"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Juan M. Cruz" }]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100

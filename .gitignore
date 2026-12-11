@@ -1,0 +1,10 @@
+.DS_Store
+*.pync
+__pycache__
+.env
+*.db
+.venv
+.vscode/
+*.png
+*.log
+.pytest_cache/
