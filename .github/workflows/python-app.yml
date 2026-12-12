@@ -1,0 +1,46 @@
+# This workflow will install Python dependencies, run tests and lint with a single version of Python
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
+
+name: Python application
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python 3.11
+      uses: actions/setup-python@v3
+      with:
+        python-version: "3.11"
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements-dev.txt
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+    - name: Lint with ruff
+      run: |
+        # stop the build if there are Python syntax errors or undefined names
+        ruff check .
+        ruff format --check
+    - name: Test with pytest
+      # .env is not committed: provide the test config here. External services are
+      # mocked in tests (see conftest.py), so these are dummy, non-secret values.
+      env:
+        ENV_STATE: test
+        TEST_JWT_SECRET_KEY: ci-test-only-not-a-secret
+        TEST_MAILGUN_DOMAIN: example.com
+        TEST_MAILGUN_API_KEY: ci-dummy
+        TEST_DEEPAI_API_KEY: ci-dummy
+      run: |
+        pytest
